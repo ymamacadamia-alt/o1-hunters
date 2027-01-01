@@ -1,6 +1,6 @@
 // Playing for real: legato pads, a band, a looper, tapes. Also busking, gigs and the ear game.
 let jamOn=null;
-const TONES={lead:{n:['Hollow-body','空心爵士琴']},pad:{n:['Thumb, no pick','拇指拨弦']},reed:{n:['Gypsy acoustic','吉普赛原声琴']},bell:{n:['Glass slide','玻璃滑棒']},chime:{n:['Fairy wand','仙女棒']},glass:{n:['Glass harp','玻璃琴']},drums:{n:['Drum kit','架子鼓']},piano:{n:['Keyboard','键盘']}};
+const TONES={lead:{n:['Hollow-body','空心爵士琴']},pad:{n:['Thumb, no pick','拇指拨弦']},reed:{n:['Gypsy acoustic','吉普赛原声琴']},bell:{n:['Glass slide','玻璃滑棒']},chime:{n:['Fairy wand','仙女棒']},glass:{n:['Glass harp','玻璃琴']},drums:{n:['Drum kit','架子鼓']},piano:{n:['Keyboard','键盘']},sampler:{n:['Sampler','采样机']}};
 const BACK={none:['No band','没有伴奏'],drone:['Bass pedal','低音长音'],walk:['Walking swing','行走低音摇摆'],seven:['Seven-eight','八七拍'],thirds:['Giant thirds','大三度转调'],club:['House band','驻场乐队'],frey:['Wedding two-step','婚礼二拍'],piano:['{bro}’s piano','{bro}的钢琴']};
 const BARL={drone:8,walk:8,seven:7,thirds:8,club:8,frey:4,piano:6};
 const swell=(ms,at,d=2.4)=>pad(ms,at,d,.055);

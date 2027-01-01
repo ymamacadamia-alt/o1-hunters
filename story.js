@@ -260,7 +260,7 @@ function saunaSet(pp){const c=set_((k,g)=>{room(k,7,5,3.4,'#b9793f','#8a5630');f
 const ROOFY=13;
 function roofSet(pp){return set_((k,g)=>{k.box('#8a6246',0,.02,-1,12,.12,12);for(let i=0;i<4;i++)k.box('#5e4432',-5.6+i*3.7,.1,4.6,.12,1,.12);k.box('#5e4432',0,1,4.6,11.3,.1,.12);
   const b=new Kit();for(let i=0;i<15;i++)b.put('ball',['#ffd84a','#ff8fb0','#8fe3d4','#fff'][i%4],-5.6+i*.8,2.9-Math.sin(i/14*Math.PI)*.45,4.5,.09,.11,.09);for(const x of[-5.7,5.7])k.box('#5e4432',x,.1,4.5,.1,2.9,.1);g.add(b.mesh(GLOW));
-  k.box('#1c1a22',3.4,.1,2.6,1.7,.85,.55).box('#fff',3.4,.86,2.2,1.6,.05,.3);const t=turtle3();t.scale.setScalar(.7);t.position.set(-3.9,.1,2);t.rotation.y=.3;g.add(t)},
+  k.box('#1c1a22',3.4,.1,2.6,1.7,.85,.55).box('#fff',3.4,.86,2.2,1.6,.05,.3);const t=turtle3();t.scale.setScalar(.7);t.position.set(-4.7,.1,1.7);t.rotation.y=.3;g.add(t)},
  pp||[['me',-1.5,.12,2.9,0,0],['her',-.55,.4,3,0,0],['pal',.5,.12,2.9,0,0],['bro',1.7,.12,2.7,.3,0]],{at:[510,ROOFY,41],p:[0,1.5,-3.2],l:[0,1.75,9],near:0})}
 // ---------- fireworks: one per note ----------
 const BUR=[];function firework(o={}){if(BUR.length>13)return;const n=coarse_()?60:110,x=o.x??rand(438,566),z=o.z??rand(120,185),y=o.y??rand(42,72),c=new THREE.Color(o.c||pickOf(['#ffd84a','#ff8fb0','#8fe3d4','#ff6a4a','#b9a2ff','#fff1c0'])),p=new Float32Array(n*3),v=[],sh=o.s||pickOf(['ball','ring','ball','heart','willow']);

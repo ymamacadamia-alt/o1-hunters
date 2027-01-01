@@ -1,12 +1,12 @@
 // State, text, dialogue, Mandarin exercises, phone.
 const $=i=>document.getElementById(i),KEY='playing-outside-1';
-const fresh=()=>({lang:'en',who:'tam',me:'Tamimi',her:'Yma',bro:'Lior',pal:'Jungeun',finn:'Finn',heart2:60,photos:[],at:{},mine:[],room:[],on:0,done:{},track:null,clock:900,tapes:[],tones:['lead'],tone:'lead',bpm:120,lesson:0,shirt:0,cash:20,heart:40,x:90,z:293.4,h:0,v3:1,words:{},scales:['ion'],sc:'ion',own:[0,1,4,6,7,10],lab:[0,2,4,6,8,9,11],root:0,pig:[],hits:0,mute:0,talked:0,end:0,ep:0,pages:0,joy:40,bond:{},mem:{},first:null,y27:1});
+const fresh=()=>({lang:'en',who:'tam',me:'Tamimi',her:'Yma',bro:'Lior',pal:'Jungeun',finn:'Finn',dani:'Daniella',showN:0,shows:[],heart2:60,photos:[],at:{},mine:[],room:[],on:0,done:{},track:null,clock:900,tapes:[],tones:['lead'],tone:'lead',bpm:120,lesson:0,shirt:0,cash:20,heart:40,x:90,z:293.4,h:0,v3:1,words:{},scales:['ion'],sc:'ion',own:[0,1,4,6,7,10],lab:[0,2,4,6,8,9,11],root:0,pig:[],hits:0,mute:0,talked:0,end:0,ep:0,pages:0,joy:40,bond:{},mem:{},first:null,y27:1});
 let S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nameOf=k=>S[{tam:'me',me:{tam:'me'}[S.who]||S.who}[k]||k];
-const L=a=>esc(Array.isArray(a)?a[S.lang=='zh'?1:0]:a??'').replace(/\{(me|tam|her|bro|pal|finn)\}/g,(_,k)=>esc(nameOf(k)));
-const plain=a=>String(Array.isArray(a)?a[S.lang=='zh'?1:0]:a??'').replace(/\{(me|tam|her|bro|pal|finn)\}/g,(_,k)=>nameOf(k));
+const L=a=>esc(Array.isArray(a)?a[S.lang=='zh'?1:0]:a??'').replace(/\{(me|tam|her|bro|pal|finn|dani)\}/g,(_,k)=>esc(nameOf(k)));
+const plain=a=>String(Array.isArray(a)?a[S.lang=='zh'?1:0]:a??'').replace(/\{(me|tam|her|bro|pal|finn|dani)\}/g,(_,k)=>nameOf(k));
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
 let tt;function toast(a){$('toast').innerHTML=L(a);$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)}
 let bt;function big(a,b,bad){$('big').hidden=false;$('big').className=bad?'bad':'';$('big').firstChild.textContent=plain(a);$('big').lastChild.textContent=plain(b);clearTimeout(bt);bt=setTimeout(()=>$('big').hidden=true,3600)}
@@ -60,7 +60,7 @@ function endTalk(){pn.hidden=true;pn.innerHTML='';talkBail=null;focusOn(null)}
 
 // ---------- phone ----------
 let tab='story';
-const TABS=[['story',['Story','剧情']],['rel',['The five','关系']],['who',['Switch person','换人']],['write',['Write a story','编剧情']],['photos',['Photos','相册']],['inst',['Play music','玩音乐']],['map',['Map','地图']],['set',['Settings','设置']]];
+const TABS=[['story',['Story','剧情']],['rel',['Us','关系']],['who',['Switch person','换人']],['write',['Write a story','编剧情']],['photos',['Photos','相册']],['inst',['Play music','玩音乐']],['map',['Map','地图']],['set',['Settings','设置']]];
 function phone(t){if(t)tab=t=='today'?'story':t;const p=$('phone');p.hidden=false;clearKeys();p.innerHTML=`<header role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k==tab||k=='inst'&&/lab|words|tapes/.test(tab)}">${L(n)}</button>`).join('')}<button class="cl" id="cl">${L(['Back to the street','回到街上'])}</button></header><div id="pg"></div>`;
  p.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>phone(b.dataset.tab));$('cl').onclick=closePhone;PAGE[tab]($('pg'))}
 function closePhone(){if(!jamOn&&Snd.st!=4&&Band.on)bandStop();$('phone').hidden=true;$('phone').innerHTML='';save();hud();last=performance.now()}
