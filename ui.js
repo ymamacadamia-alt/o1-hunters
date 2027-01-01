@@ -1,6 +1,6 @@
 // State, text, dialogue, Mandarin exercises, phone.
 const $=i=>document.getElementById(i),KEY='playing-outside-1';
-const fresh=()=>({lang:'en',who:'tam',me:'Tamimi',her:'Yma',bro:'Lior',pal:'Jungeun',finn:'Finn',heart2:60,photos:[],at:{},mine:[],room:[],on:0,done:{},track:null,clock:900,tapes:[],tones:['lead'],tone:'lead',bpm:120,lesson:0,shirt:0,cash:20,heart:40,x:90,z:293.4,h:0,v3:1,words:{},scales:['ion'],sc:'ion',own:[0,1,4,6,7,10],lab:[0,2,4,6,8,9,11],root:0,pig:[],hits:0,mute:0,talked:0,end:0,ep:0,pages:0,joy:40,bond:{},mem:{},first:null});
+const fresh=()=>({lang:'en',who:'tam',me:'Tamimi',her:'Yma',bro:'Lior',pal:'Jungeun',finn:'Finn',heart2:60,photos:[],at:{},mine:[],room:[],on:0,done:{},track:null,clock:900,tapes:[],tones:['lead'],tone:'lead',bpm:120,lesson:0,shirt:0,cash:20,heart:40,x:90,z:293.4,h:0,v3:1,words:{},scales:['ion'],sc:'ion',own:[0,1,4,6,7,10],lab:[0,2,4,6,8,9,11],root:0,pig:[],hits:0,mute:0,talked:0,end:0,ep:0,pages:0,joy:40,bond:{},mem:{},first:null,y27:1});
 let S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

@@ -342,7 +342,7 @@ let lastOpts=null;{const c0=choose;choose=async(w,t,o,q)=>{lastOpts=o;return c0(
 async function careful(k,t,s,lab){const[x,z]=PLACE[k];mission.soup=100;$('meter').hidden=false;$('mL').textContent=plain(lab);$('mB').style.width='100%';goal(t,s);setDest(x,z);
  try{await until(()=>{const c=P.car,p=pos();if(c?.hitNow>4){mission.soup=Math.max(0,mission.soup-Math.min(20,c.hitNow*2));bubble(c,pickOf([['Tinkle.','叮。'],['That was a wing.','刚才那是一片翅膀。'],['Gently!','轻点！']]),2.5);$('mB').style.width=mission.soup+'%';c.hitNow=0}return c&&Math.hypot(p.x-x,p.z-z)<8&&stopped()})}finally{$('meter').hidden=true;setDest(null)}}
 // ---------- choosing, starting, ending ----------
-const CAT={visa:[['The O-1 visa','O-1 签证'],'#8fe3d4'],day:[['Today, 31 December','今天，12月31日'],'#ef4b33'],music:[['Music','音乐'],'#ff9a3c'],school:[['School','学校'],'#ffd84a'],love:[['{her}','{her}'],'#ff8fb0'],mine:[['Stories you wrote','你编的剧情'],'#ff6fa8'],family:[['Family and friends','家人朋友'],'#b9a2ff'],odd:[['Odd jobs','零活'],'#8fb4ff'],zh:[['Chinese, optional','中文（选做）'],'#7ccf6b']};
+const CAT={day:[['Today, 31 December','今天，12月31日'],'#ef4b33'],music:[['Music','音乐'],'#ff9a3c'],school:[['School','学校'],'#ffd84a'],love:[['{her}','{her}'],'#ff8fb0'],mine:[['Stories you wrote','你编的剧情'],'#ff6fa8'],family:[['Family and friends','家人朋友'],'#b9a2ff'],odd:[['Odd jobs','零活'],'#8fb4ff'],zh:[['Chinese, optional','中文（选做）'],'#7ccf6b']};
 const TK=id=>TASKS.find(t=>t.id==id),mine=t=>(t.who||['tam']).includes(S.who),open_=t=>mine(t)&&(t.ep==null||t.ep==S.ep)&&(!t.duo||S.ep>=t.duo.after&&!S.done[t.id])&&(t.rep||!S.done[t.id])&&(t.need||[]).every(k=>S.done[k]),avail=()=>TASKS.filter(open_);
 async function runTask(id){
  const m=TK(id);mission={id,i:TASKS.indexOf(m)};mate=null;setDest(null);marks();if(m.sky)sky(m.sky);noStars();goal(m.n,['','']);
@@ -378,7 +378,7 @@ async function chat(id){const n=NPC[id],d=talkOf(id);n.h=Math.atan2(P.x-n.x,P.z-
  await scene_(async()=>{let g=d.g;for(;;){const o=d.t.map(t=>[t[0],0]),x=[];if(CASTS.includes(id))x.push([['Say something of your own…','自己打字说……'],()=>typeTo(id)]);
    if(CASTS.includes(id)&&!together())x.push([mate==id?['Shall we call it a day?','今天就到这儿？']:['Come out with me?','跟我出去走走？'],()=>{const o_=mate;mate=mate==id?null:id;mateT=3;beenTo={};if(o_)sendHome(o_);toast(mate?[`{${id}} comes along.`,`{${id}}跟你一起走。`]:['See you later, then.','那回头见。']);return 1}]);
    if(id=='juno'&&S.who=='tam')for(const[k,e,z,c]of SHOP)if(!S.tones.includes(k))x.push([[`Borrow: ${e}`,`借来试试：${z}`],()=>{S.tones.push(k);S.tone=k;save();toast(['Yours. Press G to play it.','归你了，按 G 弹弹看。'])}]);
-   if(FAVOR[id]&&!S.done['f_'+id]&&S.ep>1)x.push([['Would you write me a letter for my visa?','能帮我写封签证推荐信吗？'],async()=>{await say(id,FAVOR[id],{leave:1});S.done['f_'+id]=1;fx('p+5 j+2')}]);
+   if(FAVOR[id]&&!S.done['f_'+id]&&S.ep>1)x.push([['Would you give us a page for our book?','能给我们的画册添一页吗？'],async()=>{await say(id,FAVOR[id],{leave:1});S.done['f_'+id]=1;fx('p+1 j+2')}]);
    if(id=='lin'&&Object.keys(S.words).length>=4)x.push([['Test me on five Chinese words','考我五个中文词'],()=>{setTimeout(review);return 1}]);
    const i=await choose(id,g,[...o,...x.map(q=>[q[0],0]),[['See you around.','回头见。'],0]],{leave:1});
    if(i==o.length+x.length)break;if(i>=o.length){if(await x[i-o.length][1]())break;g=['Anything else?','还想聊什么？'];continue}for(const l of d.t[i].slice(1))await say(id,l,{leave:1});g=['Anything else?','还想聊什么？']}}).catch(e=>{if(e!='bye')throw e});if(mate!=id)n.h=n.home[2]}

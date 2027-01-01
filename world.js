@@ -117,7 +117,7 @@ function build(){
  for(const[x0,x1]of[[0,MX],[BX,SX]]){gd.box('#54525a',(x0+x1)/2,-1,SZ/2,x1-x0+24,1,SZ+24);gd.box('#8f887c',(x0+x1)/2,-2.2,SZ/2,x1-x0+27,1.9,SZ+27)}
  for(let i=0;i<=NX;i++)for(let j=0;j<=NZ;j++)for(let d=0;d<4;d++)if(edge(i,j,d)&&i!=7&&!(i==6&&d==1)&&!(i==8&&d==3)){const[a,b]=DIR[d];for(let s=-5;s<=5;s+=2)gd.box('#e7e2d8',i*CELL+(b?s:a*9),0,j*CELL+(a?s:b*9),b?1:2.6,.03,a?1:2.6);if(d<2)for(let q=0;q<7;q++){const o=13+q*5.7;gd.box('#e8b32a',i*CELL+a*o,0,j*CELL+b*o,a?3:.18,.025,b?3:.18)}}
  for(const[i,j,k]of LAND)block(i,j,k);
- pk.box('#2f6f68',330,4.7,107.4,11.5,1.5,3.4).box('#8fe3d4',330,4.5,107.6,11.7,.2,3.5);sign('Ada Bell · Artist Visas 艺术家签证','#8fe3d4','#1a171d',330,5.45,109.2,10.6,1.1);
+ pk.box('#2f6f68',330,4.7,107.4,11.5,1.5,3.4).box('#8fe3d4',330,4.5,107.6,11.7,.2,3.5);sign('Ada’s · Games & Repairs 桌游店','#8fe3d4','#1a171d',330,5.45,109.2,10.6,1.1);
  gd.box('#5c5a62',420,-1,180,98,1,14);gd.box('#c2a27a',420,-1,188.6,98,1.05,3.6);gd.box('#c2a27a',420,-1,171.4,98,1.05,3.6);for(let x=376;x<468;x+=6)gd.box('#e8b32a',x,0,180,3,.03,.2);
  for(const x of[394,446]){for(const z of[169.4,190.6]){pk.box('#c9604f',x,-3,z,2.6,38,2.2);solid(x-1.3,x+1.3,z-1.1,z+1.1,38)}for(const y of[12,24,33])pk.box('#c9604f',x,y,180,1.8,1.6,22)}
  for(const z of[169.4,190.6]){pk.box('#c9604f',420,1.1,z,98,.16,.16);for(let x=373;x<468;x+=2.6)pk.box('#c9604f',x,0,z,.1,1.2,.1);
