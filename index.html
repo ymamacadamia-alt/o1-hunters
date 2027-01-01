@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>O1 Hunters</title>
+<meta name="claude:search" content="A story game in a toy 3D New York, in English and Chinese. Twelve comic episodes about five artist friends who must prove they are extraordinary to get O-1 visas: letters you write for each other, a visa photo with no smiling, a pay-to-win award, a show about waiting rooms, a case status page, a Request for Evidence with legs. Play any of the five; choices change how close they are. Free roam, selfies, music, write your own episodes. 剧情游戏, 移民喜剧, 艺术家签证 O-1, 五个朋友.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="game">
+<canvas id="cv" aria-label="3D city"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<header id="hud" hidden>
+  <div id="goal"><b id="gT"></b><span id="gS"></span></div>
+  <div id="stat"><b id="pgs"></b><div id="love"><span id="joyL"></span><i><i id="loveB"></i></i></div></div>
+</header>
+<div id="vf" hidden><b></b><button id="vS"></button></div>
+<div id="way" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M12 2l9 18-9-5-9 5Z"/></svg><b></b></div>
+<div id="mapbox" hidden><canvas id="mini" width="180" height="180"></canvas><span id="street"></span></div>
+<div id="meter" hidden><span id="mL"></span><i><i id="mB"></i></i></div>
+<p id="hint" hidden></p>
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="tE"></button><button id="tF"></button><button id="tJ"></button>
+</div>
+<nav id="side" hidden><button id="bTur"></button><button id="bJam"></button><button id="bCam"></button><button id="bTask"></button><button id="bPhone"></button><button id="bWho"></button><button id="bPen"></button><button id="bRadio" hidden></button></nav>
+<p id="toast" role="status"></p>
+<section id="panel" aria-live="polite" hidden></section>
+<div id="big" hidden><b></b><span></span></div>
+<section id="phone" role="dialog" aria-label="Phone" hidden></section>
+<section id="title">
+  <div class="sleeve">
+    <h1>O1 Hunters<span lang="zh">艺术家签证猎人</span></h1>
+    <p id="blurb"></p>
+    <div class="seg" role="group" aria-label="Language 语言"><button id="lEn">English</button><button id="lZh" lang="zh">中文</button></div>
+    <h2 id="pick"></h2><div id="cast"></div><p id="castd" aria-live="polite"></p>
+    <details><summary id="rename"></summary><div class="names"><label><span id="n1"></span><input id="nMe" maxlength="16" autocomplete="off"></label><label><span id="n2"></span><input id="nHer" maxlength="16" autocomplete="off"></label><label><span id="n4"></span><input id="nPal" maxlength="16" autocomplete="off"></label><label><span id="n5"></span><input id="nFinn" maxlength="16" autocomplete="off"></label><label><span id="n3"></span><input id="nBro" maxlength="16" autocomplete="off"></label></div></details>
+    <div class="row"><button id="start" class="go"></button><button id="reset" hidden></button></div>
+    <small id="load">Loading the city… 正在搭建城市……</small>
+  </div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(!window.THREE)document.getElementById('load').textContent='The 3D library did not load. Reload to try again. 3D 组件没有载入，请刷新重试。'</script>
+<script src="data.js"></script>
+<script src="world.js"></script>
+<script src="doll.js"></script>
+<script src="audio.js"></script>
+<script src="jam.js"></script>
+<script src="city.js"></script>
+<script src="ui.js"></script>
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+<script src="story.js"></script>
+<script src="visa.js"></script>
+<script src="write.js"></script>
+<script src="games.js"></script>
+<script src="season.js"></script>
+<script src="main.js"></script>
+</body></html>
