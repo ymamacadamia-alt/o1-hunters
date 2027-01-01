@@ -14,7 +14,7 @@ finn:{pet:'dino',c:'#8fe3d4',at:[576,246],kind:'drums',weapon:['Drumsticks','鼓
  desc:['Drummer, still in Germany, so he walks New York inside {pal}’s camera picture. Weapon: drumsticks. Ride: a long-necked dinosaur.','鼓手，人还在德国，所以先待在{pal}的相机画面里逛纽约。武器：鼓槌。坐骑：长脖子恐龙。'],hi:['You are {finn}, live from Germany.','你现在是{finn}，德国连线中。'],
  jt:['Sixteen things to hit. Leave room between them.','有十六样东西可以敲。记得留空隙。'],about:['One kit. Two sticks. Enough.','一套鼓，两根槌，够了。'],bonk:[['A DINOSAUR hit me. Insurance?','恐龙撞的。保险赔吗？'],['I thought you were extinct!','我以为你们灭绝了！']]},
 bro:{pet:'hat',c:'#c98a4b',at:[513,54.5],kind:'piano',weapon:['Keyboard','键盘'],play:['Play keyboard','弹键盘'],ride:['Ride the hat','坐牛仔帽'],f:['Throw keys','扔琴键'],
- desc:['Classical pianist, {tam}’s brother, long face, amber eyes. Weapon: keyboard. Ride: a flying cowboy hat.','古典钢琴家，{tam}的弟弟，长脸，琥珀色眼睛。武器：键盘。坐骑：会飞的牛仔帽。'],hi:['You are {bro}. The hat is waiting: press T.','你现在是{bro}。帽子在等你，按 T。'],
+ desc:['Classical pianist who followed his brother {tam} to New York. His story starts there. Weapon: keyboard. Ride: a flying cowboy hat.','古典钢琴家，跟着哥哥{tam}来的纽约，他的故事就从哥哥讲起。武器：键盘。坐骑：会飞的牛仔帽。'],hi:['You are {bro}. The hat is waiting: press T.','你现在是{bro}。帽子在等你，按 T。'],
  jt:['A piano note starts dying the moment you play it. Place the next one inside the fading.','钢琴的音一弹出来就开始消失。把下一个音放进它的余音里。'],about:['It’s a keyboard. I dream in Steinway.','就是个键盘。做梦的时候是施坦威。'],bonk:[['Howdy?','你好啊，牛仔？'],['That hat has no licence plate!','那顶帽子没有车牌！']]}};
 const lookOf=id=>id=='finn'&&!finnHere()?{...LOOK.finn,ghost:1}:LOOK[id];
 let finnReal=0,mateGone=0;
